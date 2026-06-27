@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Phishing Defense Module</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class='bx bx-shield-quarter'></i>
+                <span>PhishGuard</span>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" id="nav-1"><i class='bx bx-home-alt'></i> Intro</li>
+                <li class="nav-item" id="nav-2"><i class='bx bx-brain'></i> Social Eng.</li>
+                <li class="nav-item" id="nav-3"><i class='bx bx-search-alt'></i> Spot Fakes</li>
+                <li class="nav-item" id="nav-4"><i class='bx bx-news'></i> Real Cases</li>
+                <li class="nav-item" id="nav-5"><i class='bx bx-crosshair'></i> Simulation</li>
+                <li class="nav-item" id="nav-6"><i class='bx bx-check-shield'></i> Prevention</li>
+                <li class="nav-item" id="nav-7"><i class='bx bx-task'></i> Assessment</li>
+                <li class="nav-item" id="nav-8"><i class='bx bx-award'></i> Certificate</li>
+            </ul>
+            <div class="progress-container">
+                <p>Course Progress</p>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar" id="main-progress"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- Slide 1: Intro -->
+            <section id="slide-1" class="slide active">
+                <div class="hero">
+                    <h1>Master Phishing Defense</h1>
+                    <p>Go beyond the basics. Learn to identify sophisticated social engineering tactics and protect critical infrastructure.</p>
+                    <button class="primary-btn glow-effect" onclick="goToSlide(2)">Begin Training <i class='bx bx-right-arrow-alt'></i></button>
+                </div>
+            </section>
+
+            <!-- Slide 2: Concepts -->
+            <section id="slide-2" class="slide">
+                <h2>Social Engineering Tactics</h2>
+                <p>Attackers manipulate human psychology rather than just relying on technical hacks. They exploit emotions like fear, greed, and curiosity. Here are the core tactics:</p>
+                <div class="grid-cards">
+                    <div class="concept-card">
+                        <i class='bx bx-target-lock icon-large'></i>
+                        <h3>Spear Phishing</h3>
+                        <p>Unlike mass scam emails, spear phishing targets specific individuals. Attackers use social media (LinkedIn, Twitter) to gather personal details—like your boss's name or a recent project—making their fake emails seem highly credible and urgent.</p>
+                    </div>
+                    <div class="concept-card">
+                        <i class='bx bx-user-voice icon-large'></i>
+                        <h3>Pretexting & Vishing</h3>
+                        <p>Attackers invent a fabricated scenario (a pretext) to gain your trust. They might call you (Voice Phishing) pretending to be from IT needing to "verify your password," or the IRS demanding payment. The goal is to create panic so you act without thinking.</p>
+                    </div>
+                    <div class="concept-card">
+                        <i class='bx bx-gift icon-large'></i>
+                        <h3>Baiting</h3>
+                        <p>Baiting exploits human curiosity or greed. An attacker might leave a malware-infected USB drive labeled "Q3 Bonuses" in the company parking lot, or offer a fake software download online. Once the victim takes the bait, their device is compromised.</p>
+                    </div>
+                    <div class="concept-card">
+                        <i class='bx bx-transfer icon-large'></i>
+                        <h3>Quid Pro Quo</h3>
+                        <p>Meaning "something for something." An attacker promises a benefit in exchange for information. For example, a fake support tech might call offering a free software upgrade, but requires your login credentials to "install" the fix.</p>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="secondary-btn" onclick="goToSlide(1)">Previous</button>
+                    <button class="primary-btn" onclick="goToSlide(3)">Next: Spotting Fakes</button>
+                </div>
+            </section>
+
+            <!-- Slide 3: Spotting Fakes -->
+            <section id="slide-3" class="slide">
+                <h2>Recognizing Phishing & Fake Websites</h2>
+                <p>Attackers use these psychological triggers and technical tricks. Look out for these signs:</p>
+                
+                <div class="split-layout">
+                    <div class="info-panel">
+                        <h3><i class='bx bx-envelope'></i> Phishing Emails</h3>
+                        <ul class="feature-list">
+                            <li><strong>Urgency & Fear:</strong> "Your account will be suspended in 24 hours!"</li>
+                            <li><strong>Generic Greetings:</strong> "Dear Customer" instead of your actual name.</li>
+                            <li><strong>Suspicious Sender:</strong> Looks like <code>support@paypal-security.com</code> instead of <code>paypal.com</code>.</li>
+                            <li><strong>Unexpected Attachments:</strong> Invoices or documents you didn't request (often .zip or .exe).</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-panel warning-panel">
+                        <h3><i class='bx bx-globe'></i> Fake Websites</h3>
+                        <ul class="feature-list">
+                            <li><strong>Look-alike Domains:</strong> Typosquatting (e.g., <code>amaz0n.com</code> or <code>rnicrosoft.com</code>).</li>
+                            <li><strong>Missing HTTPS:</strong> The padlock icon is missing. (Not always a guarantee, but a red flag).</li>
+                            <li><strong>Poor Design:</strong> Low-res logos, bad spelling, or weird formatting issues.</li>
+                            <li><strong>Urgent Pop-ups:</strong> Immediate requests to install software or "clean your PC".</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="secondary-btn" onclick="goToSlide(2)">Previous</button>
+                    <button class="primary-btn" onclick="goToSlide(4)">Next: Real World Cases</button>
+                </div>
+            </section>
+
+            <!-- Slide 4: Real World Examples -->
+            <section id="slide-4" class="slide">
+                <h2>Real-World Cyber Attacks</h2>
+                <p>These aren't just theories. Phishing has caused billions in damages to real companies.</p>
+                <div class="case-studies">
+                    <div class="case-study-card">
+                        <div class="case-header">
+                            <i class='bx bx-building-house'></i>
+                            <h3>The Fake Invoice Scam ($100M+)</h3>
+                        </div>
+                        <p><strong>The Target:</strong> Google and Facebook (2013-2015)</p>
+                        <p><strong>The Attack:</strong> A hacker set up a fake company posing as a legitimate hardware vendor. They sent forged phishing emails with fake invoices. Both tech giants paid over $100 million before realizing they were being scammed.</p>
+                    </div>
+                    <div class="case-study-card">
+                        <div class="case-header">
+                            <i class='bx bx-hash'></i>
+                            <h3>The "VIP" Vishing Attack</h3>
+                        </div>
+                        <p><strong>The Target:</strong> Twitter / X (2020)</p>
+                        <p><strong>The Attack:</strong> Attackers used phone-based spear phishing (Vishing) to trick Twitter employees into giving up their internal admin credentials. The hackers then took over accounts of Obama, Elon Musk, and Bill Gates to run a cryptocurrency scam.</p>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="secondary-btn" onclick="goToSlide(3)">Previous</button>
+                    <button class="primary-btn" onclick="goToSlide(5)">Enter Simulation</button>
+                </div>
+            </section>
+
+            <!-- Slide 5: Interactive Simulation -->
+            <section id="slide-5" class="slide">
+                <h2>Simulation: Find the Threats</h2>
+                <p>Click the <span class="highlight">3 suspicious elements</span> in this email to neutralize the threat and proceed.</p>
+                
+                <div class="email-client">
+                    <div class="email-header-top">
+                        <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="email-title">Inbox - Outlook</div>
+                    </div>
+                    <div class="email-meta">
+                        <div class="meta-row clickable-threat" onclick="findThreat(this, 'domain')">
+                            <strong>From:</strong> IT Support &lt;admin@it-dept-portal.net&gt; 
+                        </div>
+                        <div class="meta-row">
+                            <strong>To:</strong> All Employees
+                        </div>
+                        <div class="meta-row">
+                            <strong>Subject:</strong> MANDATORY: Update Office365 Credentials
+                        </div>
+                    </div>
+                    <div class="email-body">
+                        <p>Dear Employee,</p>
+                        <p>We are upgrading our security servers. Your current password will expire in 2 hours.</p>
+                        <p class="clickable-threat" onclick="findThreat(this, 'urgency')">Failure to update will result in immediate account lockout and loss of data.</p>
+                        <br>
+                        <a href="#" class="malicious-button clickable-threat" onclick="findThreat(this, 'link'); return false;">Secure My Account Now</a>
+                    </div>
+                </div>
+
+                <div id="threat-counter">Threats neutralized: <span id="threat-count">0</span>/3</div>
+                <div class="nav-buttons">
+                    <button class="secondary-btn" onclick="goToSlide(4)">Previous</button>
+                    <button class="primary-btn locked-btn" id="sim-next-btn" onclick="goToSlide(6)" disabled>Complete Simulation First <i class='bx bx-lock'></i></button>
+                </div>
+            </section>
+
+            <!-- Slide 6: Best Practices (Prevention) -->
+            <section id="slide-6" class="slide">
+                <h2>Prevention: Best Practices</h2>
+                <p>How do we defend against these attacks? Follow these core security habits:</p>
+                <div class="checklist">
+                    <div class="check-item">
+                        <i class='bx bx-check-circle'></i>
+                        <div>
+                            <h4>Verify Requests Independently</h4>
+                            <p>If the CEO asks for an urgent wire transfer via email, call them on a known, verified phone number to confirm. Don't reply to the email.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <i class='bx bx-check-circle'></i>
+                        <div>
+                            <h4>Enable Multi-Factor Authentication (MFA)</h4>
+                            <p>Even if an attacker steals your password, MFA (like an app on your phone) blocks them from logging in.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <i class='bx bx-check-circle'></i>
+                        <div>
+                            <h4>Think Before You Click</h4>
+                            <p>Hover over links to inspect the true URL before clicking. Don't open unexpected attachments from anyone.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <i class='bx bx-check-circle'></i>
+                        <div>
+                            <h4>Use a Password Manager</h4>
+                            <p>Password managers not only generate strong passwords, but they won't auto-fill on fake websites, saving you from typosquatting.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="secondary-btn" onclick="goToSlide(5)">Previous</button>
+                    <button class="primary-btn" onclick="goToSlide(7)">Next: Final Assessment</button>
+                </div>
+            </section>
+
+            <!-- Slide 7: Assessment -->
+            <section id="slide-7" class="slide">
+                <h2>Final Assessment</h2>
+                <div class="quiz-container">
+                    <div id="quiz-progress">Question <span id="current-q-num">1</span> of <span id="total-q-num">3</span></div>
+                    <p class="question" id="quiz-question-text">Loading question...</p>
+                    <div class="options" id="quiz-options">
+                        <!-- Options generated by JS -->
+                    </div>
+                    <p id="quiz-feedback" class="hidden"></p>
+                </div>
+                <div class="nav-buttons" id="quiz-nav-container">
+                    <!-- Buttons generated by JS -->
+                </div>
+            </section>
+
+            <!-- Slide 8: Certificate -->
+            <section id="slide-8" class="slide">
+                <h2>Training Complete</h2>
+                <div id="cert-form">
+                    <p>Enter your name to generate your certificate of completion.</p>
+                    <input type="text" id="trainee-name" placeholder="e.g., Jane Doe" class="modern-input">
+                    <button class="primary-btn" onclick="generateCert()">Generate</button>
+                </div>
+
+                <div id="certificate" class="hidden">
+                    <div class="cert-border">
+                        <i class='bx bx-check-shield cert-icon'></i>
+                        <h3>Certificate of Completion</h3>
+                        <p>This certifies that</p>
+                        <h2 id="cert-name-display">[Name]</h2>
+                        <p>has successfully completed the Advanced Phishing Defense Module with a score of <span id="final-score">100</span>%.</p>
+                        <div class="cert-footer">
+                            <span>Date: <span id="cert-date"></span></span>
+                            <span>ID: #SEC-9942</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
