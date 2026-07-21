@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        th {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .score-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .score-high { background: rgba(34, 197, 94, 0.2); color: var(--success); }
+        .score-med { background: rgba(234, 179, 8, 0.2); color: #eab308; }
+        .score-low { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #a1a1aa;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <div class="logo">
+                <i class='bx bx-shield-quarter' style="font-size: 2.5rem; color: var(--accent); vertical-align: middle;"></i>
+                <span style="font-size: 2rem; font-weight: 700; color: #fff;">Admin Dashboard</span>
+            </div>
+            <button class="secondary-btn" onclick="fetchScores()"><i class='bx bx-refresh'></i> Refresh Data</button>
+        </div>
+
+        <p>Overview of all employee training completions and scores.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee Name</th>
+                    <th>Completion Date</th>
+                    <th>Final Score</th>
+                </tr>
+            </thead>
+            <tbody id="scores-table-body">
+                <!-- Rows injected via JS -->
+            </tbody>
+        </table>
+        
+        <div id="loading" class="empty-state">
+            <i class='bx bx-loader-alt bx-spin'></i>
+            <p>Loading records...</p>
+        </div>
+    </div>
+
+    <script>
+        async function fetchScores() {
+            const tableBody = document.getElementById('scores-table-body');
+            const loading = document.getElementById('loading');
+            
+            tableBody.innerHTML = '';
+            loading.style.display = 'block';
+
+            try {
+                const response = await fetch('/api/scores');
+                const data = await response.json();
+                
+                loading.style.display = 'none';
+
+                if (data.length === 0) {
+                    loading.innerHTML = `<i class='bx bx-folder-open'></i><p>No training records found.</p>`;
+                    loading.style.display = 'block';
+                    return;
+                }
+
+                data.forEach(record => {
+                    const row = document.createElement('tr');
+                    
+                    let badgeClass = 'score-low';
+                    if (record.score >= 80) badgeClass = 'score-high';
+                    else if (record.score >= 50) badgeClass = 'score-med';
+
+                    row.innerHTML = `
+                        <td>#${record.id}</td>
+                        <td style="font-weight: 600;">${record.name}</td>
+                        <td>${record.date_completed}</td>
+                        <td><span class="score-badge ${badgeClass}">${record.score}%</span></td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } catch (error) {
+                console.error("Error fetching scores:", error);
+                loading.innerHTML = `<i class='bx bx-error-circle'></i><p>Failed to load data. Ensure server is running.</p>`;
+            }
+        }
+
+        // Load data on page load
+        window.onload = fetchScores;
+    </script>
+</body>
+</html>

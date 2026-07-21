@@ -136,18 +136,33 @@ function nextQuestion() {
     loadQuiz();
 }
 
-function generateCert() {
+async function generateCert() {
     const nameInput = document.getElementById('trainee-name').value;
     if (!nameInput) {
         alert("Please enter your name.");
         return;
     }
     
+    const finalScore = Math.round((score / quizData.length) * 100);
+
+    try {
+        if (window.location.protocol === 'file:') {
+            console.warn("Backend connection skipped: You are running this file directly instead of through the Python server. Please open http://localhost:5000 to enable database saving.");
+        } else {
+            await fetch('/api/scores', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: nameInput, score: finalScore })
+            });
+            console.log("Score successfully saved to database!");
+        }
+    } catch (e) {
+        console.error("Failed to save score to backend:", e);
+    }
+    
     document.getElementById('cert-form').classList.add('hidden');
     document.getElementById('certificate').classList.remove('hidden');
     document.getElementById('cert-name-display').textContent = nameInput;
-    
-    const finalScore = Math.round((score / quizData.length) * 100);
     document.getElementById('final-score').textContent = finalScore;
     
     const today = new Date();
